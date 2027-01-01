@@ -59,7 +59,7 @@ export class PlayPage extends LitElement {
         <div class="lg:hidden h-[calc(env(safe-area-inset-top)+56px)]"></div>
 
         <div
-          class="w-full max-w-[1180px] mx-auto px-4 sm:px-6 pb-8 flex flex-col gap-4"
+          class="w-full max-w-[1180px] mx-auto px-4 sm:px-6 pt-3 pb-8 lg:pt-0 flex flex-col gap-4"
         >
           <!-- Desktop masthead: wordmark + tagline on the left, name on the right -->
           <div class="hidden lg:flex items-end justify-between gap-6 pt-3 pb-1">
