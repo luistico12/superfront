@@ -928,13 +928,9 @@ export class WinModal extends LitElement implements Controller {
   }
 
   innerHtml() {
-    // Poki doesn't allow promoting other platforms (see SteamWishlist), and
-    // an outbound Discord link is the same kind of thing.
-    if (gamePortal.name() === "poki") return nothing;
-    // A game on a map or scenario a player made: its credit, over the Deluxe
-    // offer or, for a player who has the editor, today's promo.
-    if (this.ctaShown()) return this.makeYourOwnPromo();
-    return this.turnPromo();
+    // SuperFront is a static, account-free build: no store, Discord or video
+    // promos on the end screen.
+    return nothing;
   }
 
   // Today's promo: the looks, or the random turn.

@@ -38,3 +38,6 @@ records/*
 
 # Built packages (npm run build:cosmetic-preview)
 dist/
+
+# Local review screenshots and notes
+research/

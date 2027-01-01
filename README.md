@@ -19,11 +19,15 @@ Website auf GitHub Pages. Es ist kein offizielles OpenFront-Produkt.
 - **Nur Solo:** Die Startseite bietet Solo-Spiel und Tutorial sowie eine
   Kartenauswahl. Online-Modi (Lobby, Rangliste, Clans, Shop, Inventar) sind
   ausgeblendet, weil sie einen Backend-Server brauchen.
+- **Keine Werbung, keine Drittanbieter:** Der Client lädt keine Werbe-Skripte,
+  keine Endbildschirm-Promos und keine Anfragen an fremde Server. Die
+  API-Aufrufe von OpenFrontIO laufen gegen eine lokale Attrappe und liefern
+  offline eine leere Antwort.
 - **Eigenes Erscheinungsbild:** Nachtblaue Oberfläche, Signalorange für
   Aktionen, Barlow/Barlow Condensed als Schriften, eigenes Logo und eigene
   Musikschleifen. Die Copyright-Hinweise von OpenFront bleiben sichtbar.
 - **Kartenauswahl:** 18 Karten sind im Build enthalten (Welt, Kontinente und
-  ausgewählte Regionen). Die Liste steht in
+  ausgewählte Regionen), dazu die Tutorial-Karte. Die Liste steht in
   `packages/engine-api/src/game/GameTypes.ts` (`superFrontMaps`).
 
 ## Entwicklung
@@ -47,9 +51,11 @@ Nützliche Skripte:
 - `npm run typecheck` – TypeScript-Prüfung aller Pakete
 - `npm test` – Testsuite von OpenFrontIO (einige Tests setzen die volle
   Upstream-Umgebung voraus)
-- `node tools/gen-brand.mjs` – erzeugt Logo, Icons und Hintergrund (braucht
-  `opentype.js` und `@resvg/resvg-js`, siehe Kopf der Datei)
+- `node tools/gen-brand.mjs` – erzeugt Logo, Icons, Hintergrund und KeyArt
+  (braucht `opentype.js` und `@resvg/resvg-js`; die Barlow-TTFs liegen im
+  Ordner `SUPERFRONT_FONT_DIR`, Standard `/tmp/fonts`)
 - `node tools/gen-sounds.mjs <ordner>` – erzeugt die Musikschleifen als WAV
+  (danach mit ffmpeg nach MP3 umwandeln)
 
 ## Aufbau
 
@@ -78,5 +84,8 @@ Der Aufbau entspricht OpenFrontIO:
   (`/proprietary`: Logo, Schrift, Musik) sind **nicht** Teil dieses Forks. Logo,
   Icons, Teilen-Bild, Hintergrund und Musikschleifen von SuperFront sind eigene
   Arbeiten aus `tools/`.
+- Die Schriften **Barlow** und **Barlow Condensed** stehen unter der
+  [SIL Open Font License 1.1](https://openfontlicense.org/) (Urheber: Jeremy
+  Tribby / Google Fonts).
 - Mitwirkende und Herkunft: siehe [`CREDITS.md`](CREDITS.md) und
   <https://github.com/openfrontio/OpenFrontIO>.

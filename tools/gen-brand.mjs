@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import opentype from "opentype.js";
 
-const OUT = "/workspace/chats/8e20dc8d1e0a483b0816376b/openfront/resources";
+const OUT = new URL("../resources/", import.meta.url).pathname;
 const ORANGE = "#FF7A1A";
 const AMBER = "#FFB020";
 const NAVY = "#0B1A2B";
@@ -13,8 +13,9 @@ function loadFont(path) {
   const buf = fs.readFileSync(path);
   return opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
 }
-const display = loadFont("/tmp/fonts/BarlowCondensed-ExtraBold.ttf");
-const text = loadFont("/tmp/fonts/Barlow-SemiBold.ttf");
+const FONT_DIR = process.env.SUPERFRONT_FONT_DIR ?? "/tmp/fonts";
+const display = loadFont(`${FONT_DIR}/BarlowCondensed-ExtraBold.ttf`);
+const text = loadFont(`${FONT_DIR}/Barlow-SemiBold.ttf`);
 
 function layout(font, str, size, tracking = 0) {
   let x = 0;
@@ -147,7 +148,7 @@ const keyart = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" w
   <g transform="translate(88 430)">${textBlock(text, "Karten erobern. KI-Armeen schlagen. Kein Konto, kein Server.", 26, 0.4, STEEL).path}</g>
   <g transform="translate(88 540)">${textBlock(text, "Ein Fork von OpenFrontIO · Freies Spiel gegen KI", 22, 0.3, STEEL).path}</g>
 </svg>`;
-png(keyart, 1200, "/tmp/keyart.png");
+png(keyart, 1200, `${OUT}/images/KeyArt.jpg`);
 
 // 5. Night skyline backdrop for the homepage (subtle, dark navy).
 const r2 = seeded(4711);

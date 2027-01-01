@@ -181,7 +181,7 @@ const html = ejs.render(template, {
   manifestHref: assetUrl("manifest.json"),
   faviconHref: assetUrl("images/Favicon.svg"),
   appleTouchIconHref: assetUrl("icons/icon512_maskable.png"),
-  gameplayScreenshotUrl: assetUrl("images/KeyArt.jpg"),
+  gameplayScreenshotUrl: new URL(assetUrl("images/KeyArt.jpg"), siteUrl).href,
   backgroundImageUrl: assetUrl("images/superfront-skyline.svg"),
   desktopLogoImageUrl: assetUrl("images/SuperFront.png"),
   mobileLogoImageUrl: assetUrl("images/SuperFrontMark.png"),
