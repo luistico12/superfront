@@ -159,7 +159,7 @@ const superFrontMaps: ReadonlySet<string> = new Set([
   "Balkans",
 ]);
 export const listedMaps: readonly MapInfo[] = maps.filter(
-  (m) => !m.hidden && superFrontMaps.has(m.type),
+  (m) => !m.hidden && superFrontMaps.has(m.id),
 );
 
 export enum GameType {

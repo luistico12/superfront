@@ -82,14 +82,14 @@ export class PlayPage extends LitElement {
               <div
                 class="w-[320px] bg-surface/85 border border-white/10 rounded-[10px] p-1"
               >
-                <username-input class="block w-full h-10"></username-input>
+                <username-input simple class="block w-full h-10"></username-input>
               </div>
             </div>
           </div>
           <div
             class="lg:hidden bg-surface/85 border border-white/10 rounded-[10px] p-1"
           >
-            <username-input class="block w-full h-10"></username-input>
+            <username-input simple class="block w-full h-10"></username-input>
           </div>
           <game-mode-selector></game-mode-selector>
         </div>

@@ -84,7 +84,6 @@ import {
 } from "./utilities/GameConfigHelpers";
 
 import { terrainMapFileLoader } from "./TerrainMapFileLoader";
-import { openSignIn } from "./tracking/LoginTracking";
 
 /**
  * Ceiling on how long a Start Game click will wait for the player's name and
@@ -374,18 +373,8 @@ export class SinglePlayerModal extends BaseModal {
   };
 
   private renderNotLoggedInBanner(): TemplateResult {
-    if (gamePortal.isOnGamePortal()) {
-      return html``;
-    }
-    return html`<button
-      class="px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors duration-200 rounded-lg bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 whitespace-nowrap shrink-0 cursor-pointer hover:bg-yellow-500/30"
-      @click=${() => {
-        this.close();
-        openSignIn("singleplayer");
-      }}
-    >
-      ${translateText("single_modal.sign_in_for_achievements")}
-    </button>`;
+    // SuperFront ships without accounts; there is nothing to sign in to.
+    return html``;
   }
 
   private applyAchievements(userMe: UserMeResponse | false) {

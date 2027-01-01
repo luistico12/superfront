@@ -1,7 +1,7 @@
 import { UserMeResponse } from "@openfront/shared/ApiSchemas";
 import { sanitizeClanTag } from "@openfront/shared/SharedUtil";
 import type { StaffRole } from "@openfront/shared/StaffTag";
-import { html, LitElement } from "lit";
+import { html, LitElement, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
 import maskIcon from "../../resources/images/MaskIcon.svg?raw";
@@ -180,6 +180,9 @@ export class UsernameInput extends LitElement {
   // Playing under the account's verified bare name (sub-only). The free-form
   // name stays in baseUsername/localStorage so unchecking restores it.
   @state() private verifiedActive: boolean = false;
+  // SuperFront's homepage asks for a player name only: no clan tag picker and
+  // no account-bound verified name button.
+  @property({ type: Boolean }) simple: boolean = false;
   // Per-game random name toggle (anti-sniping). Preserves baseUsername in
   // localStorage so turning it off restores the player's saved custom name.
   @state() private anonymizeActive: boolean = false;
@@ -1314,6 +1317,7 @@ export class UsernameInput extends LitElement {
   // Members pick from their own clans rather than guessing a tag and waiting
   // to be rejected; the free-text field covers everyone else.
   private renderClanControl() {
+    if (this.simple) return nothing;
     const tag = this.clanTag;
     const invalid = this.clanTagOwnershipError !== "";
     // What other players see: the staff tag, in place of the clan tag, unless
@@ -1561,13 +1565,17 @@ export class UsernameInput extends LitElement {
       <!-- The buttons differ in width, so this resizes the name field — which
            is transparent and left-aligned, so only its invisible right edge
            moves. -->
-      <div class="no-game-portal shrink-0 h-full max-h-[44px]">
-        ${
-          this.verifiedActive
-            ? this.renderUseCustomButton()
-            : this.renderUseVerifiedButton()
-        }
-      </div>
+      ${
+        this.simple
+          ? nothing
+          : html`<div class="no-game-portal shrink-0 h-full max-h-[44px]">
+              ${
+                this.verifiedActive
+                  ? this.renderUseCustomButton()
+                  : this.renderUseVerifiedButton()
+              }
+            </div>`
+      }
     `;
   }
 
